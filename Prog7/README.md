@@ -31,15 +31,17 @@ Server Waiting...
 Client Connected
 
 Command Received: ls
+
 ```
 
 **Terminal 2 (Client):**
 ```
-Enter command: ls
-Output from server:
+Enter Command: ls
+
+Command Output:
+
 client
 client.c
 server
 server.c
-END_OF_OUTPUT
 ```

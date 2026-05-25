@@ -44,19 +44,11 @@ int main()
         // Receive command
         n = recv(client_fd, command, sizeof(command), 0);
 
-        if (n <= 0)
-            break;
 
         command[n] = '\0';
 
         printf("\nCommand Received: %s\n", command);
 
-        // Exit condition
-        if (strcmp(command, "exit") == 0)
-        {
-            printf("Client Disconnected\n");
-            break;
-        }
 
         // Execute command
         fp = popen(command, "r");
@@ -69,10 +61,6 @@ int main()
 
         pclose(fp);
 
-        // End marker
-        strcpy(buffer, "END_OF_OUTPUT");
-
-        send(client_fd, buffer, strlen(buffer), 0);
     }
 
     close(client_fd);

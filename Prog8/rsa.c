@@ -1,113 +1,91 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
 #include <string.h>
 
-// GCD Function
-long gcd(long a, long b)
+long int gcd(long int a, long int b)
 {
-    while (b != 0)
-    {
-        long temp = b;
-        b = a % b;
-        a = temp;
-    }
-
-    return a;
+    if (a == 0)
+        return b;
+    if (b == 0)
+        return a;
+    return gcd(b, a % b);
 }
 
-// Modular Exponentiation
-long long power(long long base, long long exp, long long mod)
+long int isprime(long int a)
 {
-    long long result = 1;
-
-    while (exp > 0)
+    int i;
+    for (i = 2; i < a; i++)
     {
-        result = (result * base) % mod;
-
-        exp--;
+        if ((a % i) == 0)
+            return 0;
     }
-
-    return result;
+    return 1;
 }
 
-// Encryption Function
-void encrypt(char message[], long long encrypted[], long e, long n)
+long int encrypt(char ch, long int n, long int e)
 {
-    for (int i = 0; i < strlen(message); i++)
-    {
-        encrypted[i] = power(message[i], e, n);
-    }
+    long int temp = 1;
+
+    while (e--)
+        temp = (temp * ch) % n;
+
+    return temp;
 }
 
-// Decryption Function
-void decrypt(long long encrypted[], char decrypted[], int len, long d, long n)
+char decrypt(long int ch, long int n, long int d)
 {
-    for (int i = 0; i < len; i++)
-    {
-        decrypted[i] = power(encrypted[i], d, n);
-    }
+    long int temp = 1;
 
-    decrypted[len] = '\0';
+    while (d--)
+        temp = (temp * ch) % n;
+
+    return temp;
 }
 
 int main()
 {
-    long p = 61;
-    long q = 53;
+    long int i, len;
+    long int p, q, n, phi, e, d, cipher[50];
+    char text[50];
 
-    long n = p * q;
-
-    long phi =
-        (p - 1) * (q - 1);
-
-    long e = 17;
-
-    if (gcd(e, phi) != 1)
+    printf("Enter the text to be encrypted: ");
+    scanf("%s", text);
+    len = strlen(text);
+    do
     {
-        printf("e and phi are not coprime\n");
-
-        return 0;
-    }
-
-    long d = 2753;
-
-    char message[100];
-
-    long long encrypted[100];
-
-    char decrypted[100];
-
-    printf("Enter Message: ");
-
-    fgets(message, sizeof(message), stdin);
-
-    message[strcspn(message, "\n")] = '\0';
-
-    printf("\nTwo prime numbers (p and q) are: %ld and %ld\n", p, q);
-
-    printf("n(p * q) = %ld\n", n);
-
+        p = rand() % 30;
+    } while (!isprime(p));
+    do
+    {
+        q = rand() % 30;
+    } while (!isprime(q));
+    n = p * q;
+    phi = (p - 1) * (q - 1);
+    do
+    {
+        e = rand() % phi;
+    } while (gcd(phi, e) != 1);
+    do
+    {
+        d = rand() % phi;
+    } while (((d * e) % phi) != 1);
+    printf("Two prime numbers (p and q) are: %ld and %ld\n", p, q);
+    printf("n(p * q) = %ld\n", p * q);
     printf("(p - 1) * (q - 1) = %ld\n", phi);
-
-    printf("gcd(%ld, %ld) = %ld\n", e, phi, gcd(e, phi));
-
-    printf("Public key (n, e): (%ld, %ld)\n", n, e);
-
+    printf("Public key (n,  e): (%ld, %ld)\n", n, e);
     printf("Private key (n, d): (%ld, %ld)\n", n, d);
-
-    // Encrypt
-    encrypt(message, encrypted, e, n);
-
-    printf("\nEncrypted Message:\n");
-
-    for (int i = 0; i < strlen(message); i++)
-    {
-        printf("%lld ", encrypted[i]);
-    }
-
-    // Decrypt
-    decrypt(encrypted, decrypted, strlen(message), d, n);
-
-    printf("\n\nDecrypted Message:\n%s\n", decrypted);
-
+    for (i = 0; i < len; i++)
+        cipher[i] = encrypt(text[i], n, e);
+    printf("Encrypted message: \n");
+    for (i = 0; i < len; i++)
+        printf("%ld", cipher[i]);
+    for (i = 0; i < len; i++)
+        text[i] = decrypt(cipher[i], n, d);
+    printf("\n");
+    printf("Decrypted message: \n");
+    for (i = 0; i < len; i++)
+        printf("%c", text[i]);
+    printf("\n");
     return 0;
 }

@@ -29,14 +29,16 @@ Write a program to implement concurrent chat server that allows current logged i
 Server Waiting...
 
 Client 1 Connected
-Client 2 Connected
-Client 3 Connected
 
 Client 1: Hello Server
 Server to Client 1: Hi Client 1
 
+Client 2 Connected
+
 Client 2: Is anyone there?
 Server to Client 2: Yes, Server is here!
+
+Client 3 Connected
 
 Client 3: Testing connection...
 Server to Client 3: Connection successful
@@ -44,18 +46,18 @@ Server to Client 3: Connection successful
 
 **Terminal 2 (Client 1):**
 ```
-Enter message: Hello Server
-Server replied: Hi Client 1
+Client: Hello Server
+Server: Hi Client 1
 ```
 
 **Terminal 3 (Client 2):**
 ```
-Enter message: Is anyone there?
-Server replied: Yes, Server is here!
+Client: Is anyone there?
+Server: Yes, Server is here!
 ```
 
 **Terminal 4 (Client 3):**
 ```
-Enter message: Testing connection...
-Server replied: Connection successful
+Client: Testing connection...
+Server: Connection successful
 ```

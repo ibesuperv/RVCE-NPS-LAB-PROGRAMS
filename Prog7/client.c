@@ -31,31 +31,15 @@ int main()
         printf("\nEnter Command: ");
 
         fgets(command, sizeof(command), stdin);
-
-        // Remove newline
-        command[strcspn(command, "\n")] = '\0';
-
         // Send command
         send(sock, command, strlen(command), 0);
-
-        // Exit condition
-        if (strcmp(command, "exit") == 0)
-            break;
-
         printf("\nCommand Output:\n\n");
 
-        while ((n = recv(sock, buffer, sizeof(buffer), 0)) > 0)
-        {
-            buffer[n] = '\0';
+        n = recv(sock, buffer, sizeof(buffer), 0);
 
-            // Stop when marker received
-            if (strcmp(buffer, "END_OF_OUTPUT") == 0)
-            {
-                break;
-            }
+        buffer[n] = '\0';
 
-            printf("%s", buffer);
-        }
+        printf("%s", buffer);
     }
 
     close(sock);

@@ -9,45 +9,41 @@ This folder contains two separate implementations: `rsa.c` for RSA encryption/de
 ### RSA Encryption/Decryption
 1. Compile and run:
    ```bash
-   gcc rsa.c -o rsa
+   gcc rsa.c -o rsa -lm
    ./rsa
    ```
 
 **Input & Output:**
 ```
-Enter Message: HELLO
-
-Two prime numbers (p and q) are: 61 and 53
-n(p * q) = 3233
-(p - 1) * (q - 1) = 3120
-gcd(17, 3120) = 1
-Public key (n, e): (3233, 17)
-Private key (n, d): (3233, 2753)
-
-Encrypted Message:
-3000 1313 745 745 2185 
-
-Decrypted Message:
+Enter the text to be encrypted: HELLO
+Two prime numbers (p and q) are: 11 and 17
+n(p * q) = 187
+(p - 1) * (q - 1) = 160
+Public key (n,  e): (187, 7)
+Private key (n, d): (187, 23)
+Encrypted message: 
+13074127127137
+Decrypted message: 
 HELLO
 ```
 
 ### Diffie-Hellman Key Exchange
 1. Compile and run:
    ```bash
-   gcc dfh.c -o dfh
+   gcc dfh.c -o dfh -lm
    ./dfh
    ```
 
 **Input & Output:**
 ```
-Enter Prime Number (p): 23
-Enter Primitive Root (g): 9
-Enter Alice Private Key (a): 4
-Enter Bob Private Key (b): 3
+Enter the prime no(p) :23
 
-Public Value of Alice (A): 6
-Public Value of Bob (B): 16
+Enter the primitive root of p(g) :9
 
-Secret Key at Alice: 9
-Secret Key at Bob: 9
+Enter the alice private key (a) :4
+
+Enter the Bob private key (b) :3
+
+Alice's Secret Key is 9
+Bob's Secret Key is 9
 ```

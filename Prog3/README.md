@@ -11,13 +11,21 @@ Write a program to implement error detection and Correction concept using Checks
    gcc checksum.c -o checksum
    ./checksum
    ```
+2. **Note on Testing Errors:**
+   * **To get "Error Not Detected":** Edit the `checksum.c` file and ensure the `receiver` array has the exact same contents as the `sender` array. Recompile and run.
+   * **To get "Error Detected":** Edit the `checksum.c` file and change one or more values in the `receiver` array so it differs from the `sender` array. Recompile and run.
 
-**Output:**
+**Output (Error Detected Case):**
 ```
 Checksum Generated at Sender: FFFF
 Error Detected
 ```
-*(Output may vary depending on the hardcoded sender/receiver data in the source code)*
+
+**Output (Error Not Detected Case):**
+```
+Checksum Generated at Sender: FFFF
+No Error Detected
+```
 
 ### Hamming Code Program
 1. Compile and run:
@@ -26,7 +34,7 @@ Error Detected
    ./hamming
    ```
 
-**Input & Output:**
+**Input & Output (Error Detected & Corrected Case):**
 ```
 Enter four bit data: 1 0 1 1
 The Data encoded is: 0110011
@@ -34,4 +42,13 @@ Enter Data received: 0110001
 
 Error at position 6
 Corrected Data is: 0110011
+```
+
+**Input & Output (Error Not Detected Case):**
+```
+Enter four bit data: 1 0 1 1
+The Data encoded is: 0110011
+Enter Data received: 0110011
+
+No Error Detected
 ```
